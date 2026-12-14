@@ -12,7 +12,7 @@ import {
   type WeeklyDays,
 } from "@/lib/schedule";
 import { dateKey } from "@/lib/time";
-import type { HolidayInput, ScheduleInput, ToleranceInput } from "@/lib/validation";
+import type { CalcSettingsInput, HolidayInput, ScheduleInput, ToleranceInput } from "@/lib/validation";
 import { audit } from "@/server/audit";
 import type { CurrentUser } from "@/server/auth/session";
 import { db } from "@/server/db";
@@ -343,4 +343,31 @@ export async function scheduleWindow(userId: string, now: Date) {
     today: t,
     intervals: { yesterday: toIntervals(yesterday, y.periods), today: toIntervals(today, t.periods) },
   };
+}
+
+// ---------------------------------------------------------------------------
+// Regras de cálculo
+// ---------------------------------------------------------------------------
+
+export async function updateCalcSettings(actor: CurrentUser, input: CalcSettingsInput) {
+  const current = await getOrganization();
+  await db.$transaction(async (tx) => {
+    await tx.organization.update({ where: { id: ORGANIZATION_ID }, data: input });
+    await audit(
+      {
+        actorId: actor.id,
+        action: "calc_settings.update",
+        entity: "organization",
+        entityId: ORGANIZATION_ID,
+        before: {
+          overtimeWeekdayPercent: current.overtimeWeekdayPercent,
+          overtimeRestDayPercent: current.overtimeRestDayPercent,
+          overtimeMode: current.overtimeMode,
+          hourBankValidityMonths: current.hourBankValidityMonths,
+        },
+        after: input,
+      },
+      tx,
+    );
+  });
 }

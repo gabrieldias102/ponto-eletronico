@@ -12,6 +12,9 @@ import { requirePermission } from "@/server/auth/session";
 import { db } from "@/server/db";
 import { canViewTimesheetOf } from "@/server/team";
 import { approvedAdjustmentsInRange } from "@/server/adjustments";
+import { hourBankFor, monthFor } from "@/server/calculations";
+import { getOrganization } from "@/server/organization";
+import { MonthSummaryView } from "@/components/timesheet/month-summary";
 
 export const metadata: Metadata = { title: "Ponto do funcionário" };
 
@@ -47,7 +50,12 @@ export default async function MemberTimesheetPage({
   if (!member) notFound();
   const firstDay = `${month}-01`;
   const lastDay = dateKey(new Date(range.end.getTime() - 1));
-  const adjustments = await approvedAdjustmentsInRange(id, range.start, range.end, firstDay, lastDay);
+  const [adjustments, calc, bank, organization] = await Promise.all([
+    approvedAdjustmentsInRange(id, range.start, range.end, firstDay, lastDay),
+    monthFor(id, month),
+    hourBankFor(id),
+    getOrganization(),
+  ]);
 
   return (
     <>
@@ -59,6 +67,8 @@ export default async function MemberTimesheetPage({
         description={[ROLE_LABELS[member.role], member.department?.name].filter(Boolean).join(" · ")}
       />
       <MonthNav month={month} basePath={`/equipe/${id}`} />
+      <MonthSummaryView {...calc} mode={organization.overtimeMode} bank={bank} />
+      <h2 className="mb-3 text-sm font-medium text-muted-foreground">Marcações detalhadas</h2>
       <EntriesByDay entries={member.timeEntries} adjustments={adjustments} range={{ firstDay, lastDay }} />
     </>
   );

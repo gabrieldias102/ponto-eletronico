@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { fieldErrorsFrom, type ActionState } from "@/lib/action-state";
-import { holidaySchema, scheduleSchema, toleranceSchema } from "@/lib/validation";
+import { calcSettingsSchema, holidaySchema, scheduleSchema, toleranceSchema } from "@/lib/validation";
 import { requirePermission } from "@/server/auth/session";
 import { toActionState } from "@/server/errors";
 import {
@@ -14,6 +14,7 @@ import {
   duplicateSchedule,
   importNationalHolidays,
   updateSchedule,
+  updateCalcSettings,
   updateTolerance,
 } from "@/server/schedules";
 
@@ -125,4 +126,18 @@ export async function saveTolerance(_prev: ActionState, formData: FormData): Pro
   await updateTolerance(actor, parsed.data);
   revalidatePath("/jornadas/tolerancia");
   return { ok: true, message: "Tolerância salva." };
+}
+
+export async function saveCalcSettings(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const actor = await requirePermission("schedules:manage");
+  const parsed = calcSettingsSchema.safeParse({
+    overtimeWeekdayPercent: formData.get("overtimeWeekdayPercent"),
+    overtimeRestDayPercent: formData.get("overtimeRestDayPercent"),
+    overtimeMode: formData.get("overtimeMode"),
+    hourBankValidityMonths: formData.get("hourBankValidityMonths"),
+  });
+  if (!parsed.success) return { ok: false, fieldErrors: fieldErrorsFrom(parsed.error) };
+  await updateCalcSettings(actor, parsed.data);
+  revalidatePath("/", "layout");
+  return { ok: true, message: "Regras de cálculo salvas." };
 }

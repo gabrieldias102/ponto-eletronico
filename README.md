@@ -7,6 +7,7 @@ aprovação de ajustes e base preparada para a Portaria MTE nº 671/2021.
 
 - [Requisitos](docs/requisitos.md): perfis, permissões, regras de ponto, ajustes e fases
 - [Arquitetura](docs/arquitetura.md): stack, decisões, convenções e modelo de dados
+- [Cálculos](docs/calculos.md): regras de horas, banco de horas e fechamento
 - [TODO](TODO.md): itens planejados para fases futuras
 - [Changelog](CHANGELOG.md): histórico de mudanças
 
@@ -21,7 +22,7 @@ Requisitos: Node.js 22+ e Docker.
 ```bash
 npm install
 cp .env.example .env          # depois preencha BETTER_AUTH_SECRET
-docker compose up -d          # Postgres na porta 5433
+docker compose up -d          # Postgres na porta 5434
 npm run db:migrate            # aplica as migrations
 npm run db:seed               # cria a organização e o administrador inicial
 npm run dev                   # http://localhost:3000

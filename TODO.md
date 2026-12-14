@@ -8,12 +8,21 @@ Itens planejados que **não** fazem parte do escopo atual. Ao concluir um item, 
 - [x] **Fase 2 — Ponto**: batidas com NSR, aviso fora do horário, validações configuráveis (branch `feat/fase-2-ponto`)
 - [x] **Fase 3 — Jornadas**: escalas, feriados, tolerância (branch `feat/fase-3-jornadas`)
 - [x] **Fase 4 — Ajustes**: solicitação, aprovação em duas etapas, notificações (branch `feat/fase-4-ajustes`)
-- [ ] **Fase 5 — Cálculos** (ver abaixo)
+- [x] **Fase 5 — Cálculos** (branch `feat/fase-5-calculos`; regras em `docs/calculos.md`)
 - [ ] **Fase 6 — Dashboard e exportação**
 - [ ] **Fase 7 — Portaria 671** (ver abaixo)
 - [ ] **Fase 8 — Espelho de ponto em PDF**
 
-## Cálculos (Fase 5)
+## Cálculos — pendências após a Fase 5
+
+- [ ] Atualizar o Next.js: a versão 16.4.2 tem vulnerabilidade conhecida (o build passou a alertar)
+- [ ] Prorrogação do horário noturno após as 5h (Súmula 60 TST)
+- [ ] Feriado trabalhado em 12x36 pago em dobro (Súmula 444 TST)
+- [ ] Faixas de hora extra (ex.: 50% nas 2 primeiras horas, 70% depois)
+- [ ] Ajuste manual do banco de horas (compensação/pagamento lançado pelo RH)
+- [ ] Testes de integração do fechamento com banco de dados
+
+## Cálculos (planejamento original da Fase 5)
 
 - [ ] Motor de cálculo isolado e coberto por testes (`src/server/calculations/`)
 - [ ] Horas trabalhadas por dia, a partir das marcações + ajustes aprovados

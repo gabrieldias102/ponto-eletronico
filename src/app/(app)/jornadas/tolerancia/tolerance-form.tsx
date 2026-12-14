@@ -17,7 +17,7 @@ export function ToleranceForm({ values }: Props) {
         <legend className="mb-1 text-lg font-semibold">Tolerância</legend>
         <p className="text-sm text-muted-foreground">
           Variações de horário que não contam como atraso nem hora extra. A CLT (art. 58, §1º) admite até 5 minutos por
-          marcação, limitados a 10 minutos por dia. Será usada no cálculo das horas (Fase 5).
+          marcação, limitados a 10 minutos por dia. Usada no cálculo das horas.
         </p>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Por marcação (min)" htmlFor="tolerancePerPunchMinutes" error={errors.tolerancePerPunchMinutes}>

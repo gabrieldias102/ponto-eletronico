@@ -35,6 +35,8 @@ controle de jornada, solicitação e aprovação de ajustes, e conformidade com 
 | Atribuir jornada a funcionário | ✅ | ✅ | — | — |
 | Configurações gerais e identidade visual | ✅ | — | — | — |
 | Relatórios | ✅ | — | — | — |
+| Fechar o mês | ✅ | ✅ | — | — |
+| Reabrir o mês | ✅ | — | — | — |
 | Logs de auditoria | ✅ | — | — | — |
 | Dashboard | ✅ | ✅ | ✅ (do seu setor) | — |
 
@@ -152,10 +154,17 @@ Por **e-mail** e **dentro do sistema**, nos eventos:
 - O aviso de batida fora do horário (seção 5.2) passa a usar a jornada do funcionário, com uma margem
   configurável antes e depois de cada período.
 
-## 8. Cálculos (fase futura)
+## 8. Cálculos
 
-Horas extras, banco de horas, atrasos, faltas e adicional noturno. Percentuais de hora extra e regras de
-banco de horas são **configuráveis** pelo Administrador. Detalhes em `TODO.md`.
+Horas trabalhadas, saldo, atrasos, faltas, horas extras, adicional noturno e banco de horas, por dia e por mês.
+Regras completas em `docs/calculos.md`.
+
+- Percentuais de hora extra (dia útil; domingo e feriado) e o modo (**banco de horas** ou **pagamento**) são
+  configuráveis pelo Administrador (Jornadas → Cálculo). Padrão: 50% / 100%, banco de horas com validade de 6 meses.
+- O funcionário vê o resumo do mês no seu histórico; gestor e RH veem no ponto da equipe.
+- **Fechamento do mês** (RH ou Admin): congela os totais, lança o saldo no banco de horas e bloqueia ajustes no mês.
+  Só o Admin reabre. Não fecha mês em andamento nem com ajustes pendentes.
+- DSR e demais reflexos ficam com a folha de pagamento; as faltas sem abono ficam sinalizadas.
 
 ## 9. Dashboard
 

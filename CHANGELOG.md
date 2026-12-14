@@ -5,6 +5,21 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Adicionado — Fase 5 (cálculos)
+
+- **Motor de cálculo** de horas: trabalhado, previsto, saldo, tolerância (CLT art. 58 §1º e Súmula 366),
+  atrasos, faltas, horas extras por percentual, adicional noturno com hora reduzida, avisos de marcação ímpar,
+  intervalo curto e descanso menor que 11h; turno noturno conta no dia em que começou
+- **Resumo do mês** no histórico do funcionário e no ponto da equipe: indicadores e tabela dia a dia
+- **Banco de horas** com validade dos créditos e compensação do mais antigo para o mais novo
+- **Fechamento** (RH e Admin): congela os totais, lança o saldo no banco e bloqueia ajustes no mês; só o Admin reabre
+- **Jornadas → Cálculo**: percentuais de hora extra, modo banco de horas ou pagamento, validade do banco
+- Documento `docs/calculos.md` com as regras e referências legais
+
+### Alterado
+
+- Banco local passou para a porta 5434
+
 ### Adicionado — Fase 4 (ajustes)
 
 - **Meus ajustes**: solicitações de inclusão de marcação, correção de marcação e abono (dia inteiro, vários dias

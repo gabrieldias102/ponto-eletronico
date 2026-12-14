@@ -27,7 +27,9 @@ export type Permission =
   | "settings:manage"
   | "reports:view"
   | "audit:view"
-  | "dashboard:view";
+  | "dashboard:view"
+  | "period:close"
+  | "period:reopen";
 
 const EMPLOYEE_PERMISSIONS: Permission[] = ["punch:own", "timesheet:own", "adjustment:request"];
 
@@ -44,6 +46,8 @@ const PERMISSIONS: Record<Role, readonly Permission[]> = {
     "reports:view",
     "audit:view",
     "dashboard:view",
+    "period:close",
+    "period:reopen",
   ],
   HR: [
     ...EMPLOYEE_PERMISSIONS,
@@ -52,6 +56,7 @@ const PERMISSIONS: Record<Role, readonly Permission[]> = {
     "adjustment:review:hr",
     "users:manage",
     "dashboard:view",
+    "period:close",
   ],
   MANAGER: [
     ...EMPLOYEE_PERMISSIONS,
