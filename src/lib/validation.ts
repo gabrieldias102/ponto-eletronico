@@ -224,3 +224,12 @@ export type AdjustmentInput = z.infer<typeof adjustmentSchema>;
 
 export const ATTACHMENT_MAX_BYTES = 5 * 1024 * 1024;
 export const ATTACHMENT_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+
+export const calcSettingsSchema = z.object({
+  overtimeWeekdayPercent: z.coerce.number().int().min(50, "A CLT exige no mínimo 50%.").max(300, "Máximo 300%."),
+  overtimeRestDayPercent: z.coerce.number().int().min(50, "A CLT exige no mínimo 50%.").max(300, "Máximo 300%."),
+  overtimeMode: z.enum(["BANK", "PAY"]),
+  hourBankValidityMonths: z.coerce.number().int().min(1, "Mínimo 1 mês.").max(12, "Máximo 12 meses."),
+});
+
+export type CalcSettingsInput = z.infer<typeof calcSettingsSchema>;

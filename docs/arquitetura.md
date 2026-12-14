@@ -106,6 +106,18 @@
 - **Notificações** (`Notification`) no sistema e por e-mail, enviadas depois do commit da transação; falha no
   e-mail não desfaz a ação. Os textos do e-mail passam por escape de HTML.
 
+### 1.5 Decisões da Fase 5 (cálculos)
+
+- **Motor puro** em `src/lib/calc.ts`: sem banco, testável. As regras estão em `docs/calculos.md`.
+- **Atribuição de marcações por proximidade da jornada** (até 6 h), para o turno noturno contar no dia em que começou.
+- **Mês fechado é congelado**: `MonthlySummary` guarda o resultado (JSON) e é ele que aparece depois do fechamento,
+  mesmo que jornadas, feriados ou regras mudem. Reabrir apaga e o próximo fechamento recalcula.
+- **Banco de horas como razão mensal**: `HourBankEntry` guarda o saldo líquido de cada mês fechado; o saldo, a
+  compensação (mais antigo primeiro) e o vencimento são calculados na leitura (`bankStatus`).
+- **Mês atual é prévia**, calculado a cada acesso. Hoje fica "em andamento" até o fim da jornada prevista.
+- Novas permissões: `period:close` (RH e Admin) e `period:reopen` (Admin).
+- Banco local na porta **5434** (a 5433 conflitava com outro projeto na máquina de desenvolvimento).
+
 ## 2. Convenções
 
 - **Código** (variáveis, funções, tabelas, rotas de API) em **inglês**.
@@ -145,6 +157,9 @@ AdjustmentRequest  solicitação de ajuste: tipo, status, dia(s), horário pedid
                    período do abono, justificativa, anexo, reenvio de
 AdjustmentReview   decisão por etapa (gestor | RH): revisor, aprovação/rejeição, comentário
 Notification       notificação do usuário: título, texto, link, lida em
+PayPeriod          fechamento do mês: status (fechado | reaberto), quem fechou, quando
+MonthlySummary     resultado do mês do funcionário, congelado no fechamento (JSON)
+HourBankEntry      movimento do banco de horas do mês: minutos (+/-), validade do crédito
 TimeEntry          marcação imutável: NSR, usuário, horário, localização, local, selfie, QR,
                    fora do horário, IP, user agent
 NsrCounter         contador do NSR (linha única)
@@ -164,8 +179,8 @@ prisma/               schema, migrations e seed
 src/
   app/
     (auth)/           login, esqueci-senha, definir-senha
-    (app)/            telas autenticadas: inicio, ponto, ajustes, aprovacoes, notificacoes, equipe, usuarios,
-                      setores, jornadas, configuracoes, auditoria
+    (app)/            telas autenticadas: inicio, ponto, ajustes, aprovacoes, notificacoes, equipe, fechamento,
+                      usuarios, setores, jornadas, configuracoes, auditoria
     painel-qr/        painel público do QR code (tablet/monitor na empresa)
     api/auth/         endpoint do Better Auth
     api/marcacoes/    selfie das marcações (com checagem de permissão)
@@ -177,7 +192,8 @@ src/
     timesheet/        marcações agrupadas por dia e navegação por mês
   generated/prisma/   cliente gerado pelo Prisma (não versionado)
   lib/                código compartilhado e testável: permissões, validação, cores, fuso horário,
-                      regras da batida (cerca virtual, horário comercial), token do QR, jornadas, feriados
+                      regras da batida (cerca virtual, horário comercial), token do QR, jornadas, feriados,
+                      motor de cálculo de horas (calc.ts)
   server/             regras de negócio e acesso a dados (somente servidor)
     auth/             configuração do Better Auth e helpers de sessão
   proxy.ts            redirecionamento otimista para o login

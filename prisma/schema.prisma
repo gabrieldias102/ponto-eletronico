@@ -48,6 +48,18 @@ enum ReviewDecision {
   REJECTED
 }
 
+enum OvertimeMode {
+  /// Horas a mais/a menos vão para o banco de horas
+  BANK
+  /// Horas extras são pagas e as faltantes descontadas, mês a mês
+  PAY
+}
+
+enum PeriodStatus {
+  CLOSED
+  REOPENED
+}
+
 enum HolidayScope {
   NATIONAL
   STATE
@@ -83,6 +95,14 @@ model Organization {
   toleranceDailyMinutes        Int @default(10)
   /// Margem antes/depois da jornada em que a batida não gera aviso de "fora do horário".
   scheduleWarningMarginMinutes Int @default(30)
+
+  // Cálculo de horas
+  overtimeWeekdayPercent Int          @default(50)
+  /// Domingos e feriados
+  overtimeRestDayPercent Int          @default(100)
+  overtimeMode           OvertimeMode @default(BANK)
+  /// Validade das horas positivas do banco (CLT art. 59, §5º: até 6 meses por acordo individual)
+  hourBankValidityMonths Int          @default(6)
 
   // Solicitações de ajuste
   adjustmentRequireJustification Boolean @default(false)
@@ -185,6 +205,9 @@ model User {
   adjustmentRequests  AdjustmentRequest[]  @relation("AdjustmentRequester")
   adjustmentReviews   AdjustmentReview[]
   notifications       Notification[]
+  monthlySummaries    MonthlySummary[]
+  hourBankEntries     HourBankEntry[]
+  closedPeriods       PayPeriod[]          @relation("PeriodClosedBy")
 
   @@index([departmentId])
   @@map("users")
@@ -383,4 +406,55 @@ model Notification {
 
   @@index([userId, readAt])
   @@map("notifications")
+}
+
+/// Fechamento mensal. Mês fechado congela os totais e bloqueia novos ajustes naquele mês.
+model PayPeriod {
+  id         String       @id @default(cuid())
+  /// "YYYY-MM"
+  month      String       @unique
+  status     PeriodStatus
+  closedAt   DateTime
+  closedById String
+  closedBy   User         @relation("PeriodClosedBy", fields: [closedById], references: [id], onDelete: Restrict)
+  reopenedAt DateTime?
+
+  summaries       MonthlySummary[]
+  hourBankEntries HourBankEntry[]
+
+  @@map("pay_periods")
+}
+
+/// Totais do funcionário no mês, congelados no fechamento.
+model MonthlySummary {
+  id        String    @id @default(cuid())
+  periodId  String
+  period    PayPeriod @relation(fields: [periodId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  /// Resumo e dias calculados (MonthResult)
+  data      Json
+  createdAt DateTime  @default(now())
+
+  @@unique([periodId, userId])
+  @@map("monthly_summaries")
+}
+
+/// Movimento do banco de horas gerado no fechamento do mês (saldo líquido do mês).
+model HourBankEntry {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  periodId  String
+  period    PayPeriod @relation(fields: [periodId], references: [id], onDelete: Cascade)
+  /// "YYYY-MM"
+  month     String
+  /// Positivo = crédito, negativo = débito
+  minutes   Int
+  /// Crédito: último dia de validade (YYYY-MM-DD)
+  expiresOn String?
+  createdAt DateTime  @default(now())
+
+  @@unique([userId, month])
+  @@map("hour_bank_entries")
 }

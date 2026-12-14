@@ -9,6 +9,7 @@ export type NavIcon =
   | "users"
   | "departments"
   | "schedules"
+  | "closing"
   | "settings"
   | "audit";
 
@@ -34,6 +35,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/equipe", label: "Ponto da equipe", icon: "team", permissions: ["timesheet:team"] },
   { href: "/usuarios", label: "Usuários", icon: "users", permissions: ["users:manage"] },
   { href: "/setores", label: "Setores", icon: "departments", permissions: ["departments:manage"] },
+  { href: "/fechamento", label: "Fechamento", icon: "closing", permissions: ["period:close"] },
   { href: "/jornadas", label: "Jornadas", icon: "schedules", permissions: ["schedules:manage"] },
   { href: "/configuracoes", label: "Configurações", icon: "settings", permissions: ["settings:manage"] },
   { href: "/auditoria", label: "Auditoria", icon: "audit", permissions: ["audit:view"] },

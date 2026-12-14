@@ -10,6 +10,7 @@ import {
   ClipboardCheckIcon,
   ClockIcon,
   FilePenLineIcon,
+  LockIcon,
   HomeIcon,
   LogOutIcon,
   MenuIcon,
@@ -34,6 +35,7 @@ const ICONS = {
   users: UsersIcon,
   departments: Building2Icon,
   schedules: CalendarClockIcon,
+  closing: LockIcon,
   settings: SettingsIcon,
   audit: ScrollTextIcon,
 } as const;

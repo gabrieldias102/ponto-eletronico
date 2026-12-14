@@ -67,3 +67,13 @@ describe("requiresDepartment", () => {
     expect(requiresDepartment("EMPLOYEE")).toBe(true);
   });
 });
+
+describe("fechamento do mês", () => {
+  it("RH e Admin fecham; só o Admin reabre", () => {
+    expect(can("HR", "period:close")).toBe(true);
+    expect(can("ADMIN", "period:close")).toBe(true);
+    expect(can("MANAGER", "period:close")).toBe(false);
+    expect(can("HR", "period:reopen")).toBe(false);
+    expect(can("ADMIN", "period:reopen")).toBe(true);
+  });
+});

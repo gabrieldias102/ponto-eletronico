@@ -41,6 +41,9 @@ const ACTION_LABELS: Record<string, string> = {
   "adjustment.approve": "Aprovou ajuste",
   "adjustment.reject": "Rejeitou ajuste",
   "adjustment_settings.update": "Alterou configurações de ajustes",
+  "period.close": "Fechou o mês",
+  "period.reopen": "Reabriu o mês",
+  "calc_settings.update": "Alterou regras de cálculo",
 };
 
 export default async function AuditPage({ searchParams }: { searchParams: Promise<{ pagina?: string }> }) {

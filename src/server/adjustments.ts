@@ -15,6 +15,7 @@ import { addDays } from "@/lib/schedule";
 import { dateKey, parseDayKey, zonedToUtc } from "@/lib/time";
 import { ATTACHMENT_MAX_BYTES, ATTACHMENT_TYPES, type AdjustmentInput } from "@/lib/validation";
 import { audit } from "@/server/audit";
+import { assertDaysOpen } from "@/server/calculations";
 import type { CurrentUser } from "@/server/auth/session";
 import { db } from "@/server/db";
 import { DomainError } from "@/server/errors";
@@ -77,6 +78,9 @@ export async function createAdjustment(
     if (!ATTACHMENT_TYPES.includes(attachment.type)) throw new DomainError("Anexe uma imagem (JPG, PNG, WebP) ou PDF.", "attachment");
     if (attachment.size > ATTACHMENT_MAX_BYTES) throw new DomainError("O anexo deve ter no máximo 5 MB.", "attachment");
   }
+
+  // Mês fechado não recebe ajustes.
+  await assertDaysOpen(input.date, input.type === "ABSENCE" ? input.endDate : input.date);
 
   let requestedAt: Date | null = null;
   let timeEntryId: string | null = null;
@@ -198,6 +202,7 @@ export async function reviewAdjustment(viewer: CurrentUser, id: string, decision
   });
   if (!step) throw new DomainError("Você não pode decidir esta solicitação agora.");
   if (decision === "REJECTED" && !comment) throw new DomainError("Explique o motivo da rejeição.", "comment");
+  if (decision === "APPROVED") await assertDaysOpen(request.date, request.endDate ?? request.date);
 
   const next = statusAfter(step, decision);
   await db.$transaction(async (tx) => {
