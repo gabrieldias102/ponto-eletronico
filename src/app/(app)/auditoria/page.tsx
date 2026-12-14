@@ -43,6 +43,7 @@ const ACTION_LABELS: Record<string, string> = {
   "adjustment_settings.update": "Alterou configurações de ajustes",
   "period.close": "Fechou o mês",
   "period.reopen": "Reabriu o mês",
+  "export.csv": "Exportou CSV para a folha",
   "calc_settings.update": "Alterou regras de cálculo",
 };
 

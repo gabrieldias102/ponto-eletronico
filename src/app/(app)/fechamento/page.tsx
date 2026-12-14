@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AlertTriangleIcon } from "lucide-react";
+import { AlertTriangleIcon, DownloadIcon } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
 import { MonthNav } from "@/components/timesheet/month-nav";
 import { Badge } from "@/components/ui/badge";
@@ -64,7 +65,17 @@ export default async function ClosingPage({ searchParams }: { searchParams: Prom
           />
         }
       />
-      <MonthNav month={month} basePath="/fechamento" />
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <MonthNav month={month} basePath="/fechamento" />
+        <div className="mb-4 flex flex-wrap gap-2">
+          <a href={`/api/exportacao?mes=${month}&tipo=resumo`} className={buttonVariants({ variant: "outline" })}>
+            <DownloadIcon /> Exportar resumo (CSV)
+          </a>
+          <a href={`/api/exportacao?mes=${month}&tipo=diario`} className={buttonVariants({ variant: "outline" })}>
+            <DownloadIcon /> Exportar dia a dia (CSV)
+          </a>
+        </div>
+      </div>
 
       <div className="mb-4 flex flex-col gap-2 text-sm">
         {closed ? (

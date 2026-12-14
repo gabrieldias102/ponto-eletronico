@@ -168,15 +168,22 @@ Regras completas em `docs/calculos.md`.
 
 ## 9. Dashboard
 
-- Quem está trabalhando agora
-- Atrasos e faltas do dia
-- Ajustes pendentes de aprovação
+Na tela Início:
 
-O gestor vê apenas os dados do seu setor.
+- **Para quem bate ponto:** marcações de hoje, saldo do mês até agora e saldo do banco de horas.
+- **Para gestor, RH e Admin:**
+  - ajustes aguardando a decisão do usuário;
+  - **Agora**: cada funcionário por situação (atrasado, em jornada, em intervalo, ainda não começou, encerrou,
+    abonado, feriado, folga, sem jornada), com o horário da última marcação; atualiza a cada minuto;
+  - **Mês até agora**: horas extras, horas a menos, faltas sem abono, adicional noturno e pessoas com avisos.
+
+O gestor vê apenas os dados dos setores que gerencia.
 
 ## 10. Relatórios e exportação
 
-- Exportação para folha de pagamento (CSV/Excel): desejável.
+- **Exportação para a folha de pagamento** (RH e Admin), na tela de Fechamento, em CSV que abre no Excel:
+  resumo por funcionário (previsto, trabalhado, saldo, horas extras por percentual, horas a menos, faltas, abonos,
+  adicional noturno e banco de horas) ou dia a dia (marcações, totais, abono, feriado e avisos).
 - Espelho de ponto mensal em PDF: fora do MVP, planejado.
 
 ## 11. Auditoria

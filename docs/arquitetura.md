@@ -118,6 +118,19 @@
 - Novas permissões: `period:close` (RH e Admin) e `period:reopen` (Admin).
 - Banco local na porta **5434** (a 5433 conflitava com outro projeto na máquina de desenvolvimento).
 
+### 1.6 Decisões da Fase 6 (painel e exportação)
+
+- **Painel no Início**, sem rota nova: cada perfil vê o que lhe cabe (cartões pessoais para quem bate ponto;
+  "Agora" e "Mês até agora" para gestor, RH e Admin, no escopo de `teamScope`). Atualiza a cada minuto
+  (`AutoRefresh`, `router.refresh()`).
+- **Situação de agora** (`todayStatus` em `src/lib/dashboard.ts`, pura e testada): marcações ímpares = em jornada;
+  pares com período por vir = em intervalo; sem marcação depois do início + tolerância = atrasado. O turno noturno
+  de ontem que ainda não terminou conta como hoje.
+- **Exportação CSV** em `/api/exportacao?mes=&tipo=resumo|diario` (RH e Admin), a partir do Fechamento: separador
+  `;`, BOM UTF-8 e horas decimais com vírgula, para abrir direto no Excel e importar na folha. Mês fechado exporta os
+  valores congelados. Células que começam com `= + - @` (exceto números) recebem `'` para evitar injeção de fórmula.
+  Cada exportação fica na auditoria.
+
 ## 2. Convenções
 
 - **Código** (variáveis, funções, tabelas, rotas de API) em **inglês**.
@@ -185,6 +198,7 @@ src/
     api/auth/         endpoint do Better Auth
     api/marcacoes/    selfie das marcações (com checagem de permissão)
     api/ajustes/      anexo das solicitações de ajuste (com checagem de permissão)
+    api/exportacao/   CSV para a folha de pagamento (RH e Admin)
   components/
     ui/               componentes do shadcn/ui
     app-shell/        barra lateral, menu do celular e itens de navegação

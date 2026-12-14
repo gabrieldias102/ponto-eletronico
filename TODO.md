@@ -9,9 +9,15 @@ Itens planejados que **não** fazem parte do escopo atual. Ao concluir um item, 
 - [x] **Fase 3 — Jornadas**: escalas, feriados, tolerância (branch `feat/fase-3-jornadas`)
 - [x] **Fase 4 — Ajustes**: solicitação, aprovação em duas etapas, notificações (branch `feat/fase-4-ajustes`)
 - [x] **Fase 5 — Cálculos** (branch `feat/fase-5-calculos`; regras em `docs/calculos.md`)
-- [ ] **Fase 6 — Dashboard e exportação**
+- [x] **Fase 6 — Dashboard e exportação** (branch `feat/fase-6-painel`)
 - [ ] **Fase 7 — Portaria 671** (ver abaixo)
 - [ ] **Fase 8 — Espelho de ponto em PDF**
+
+## Melhorias levantadas na Fase 6
+
+- [ ] Exportar em .xlsx nativo e em layouts específicos de sistemas de folha
+- [ ] Painel: filtro por setor para RH/Admin e histórico de atrasos por funcionário
+- [ ] Desempenho: o painel calcula o mês de cada funcionário a cada acesso; com muitas pessoas, guardar cache por dia
 
 ## Cálculos — pendências após a Fase 5
 
@@ -53,7 +59,7 @@ Itens planejados que **não** fazem parte do escopo atual. Ao concluir um item, 
 
 ## Relatórios
 
-- [ ] Exportação para folha de pagamento (CSV/Excel)
+- [x] Exportação para folha de pagamento (CSV) — Fase 6
 - [ ] Espelho de ponto mensal em PDF (Fase 8)
 
 ## Decisões pendentes

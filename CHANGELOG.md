@@ -5,6 +5,15 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Adicionado — Fase 6 (painel e exportação)
+
+- **Início** com cartões pessoais: marcações de hoje, "Meu mês" (saldo até agora) e banco de horas
+- **Painel da equipe** (gestor, RH e Admin): situação de cada funcionário agora (atrasado, em jornada, em intervalo,
+  encerrou, abonado, folga…), com a última marcação, e totais do mês até agora; atualiza a cada minuto
+- Cartão de ajustes aguardando decisão
+- **Exportação CSV** para a folha (RH e Admin), no Fechamento: resumo por funcionário e dia a dia, com horas
+  decimais e acentos que abrem certo no Excel; registrada na auditoria
+
 ### Adicionado — Fase 5 (cálculos)
 
 - **Motor de cálculo** de horas: trabalhado, previsto, saldo, tolerância (CLT art. 58 §1º e Súmula 366),

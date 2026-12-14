@@ -5,7 +5,7 @@ import { qrTokenAt, QR_WINDOW_MS, verifyKioskKey } from "@/lib/qr-token";
 import { baseUrl } from "@/server/base-url";
 import { getOrganization } from "@/server/organization";
 import { getQrSecret } from "@/server/time-entries";
-import { AutoRefresh } from "./auto-refresh";
+import { AutoRefresh } from "@/components/auto-refresh";
 
 export const metadata: Metadata = { title: "Painel de ponto", robots: { index: false } };
 

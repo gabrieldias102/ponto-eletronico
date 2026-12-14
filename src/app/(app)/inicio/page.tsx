@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Building2Icon, ClockIcon, UsersIcon } from "lucide-react";
+import { Building2Icon, ClipboardCheckIcon, ClockIcon, PiggyBankIcon, TrendingUpIcon, UsersIcon } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { can, ROLE_LABELS } from "@/lib/permissions";
@@ -9,6 +9,14 @@ import { db } from "@/server/db";
 import { entriesOfDay } from "@/server/time-entries";
 import { formatShortTime } from "@/lib/time";
 import { MAX_PUNCHES_PER_DAY } from "@/lib/punch-rules";
+import { formatBalance } from "@/lib/calc";
+import { monthKey } from "@/lib/time";
+import { cn } from "@/lib/utils";
+import { pendingCountForReviewer } from "@/server/adjustments";
+import { hourBankFor, monthFor } from "@/server/calculations";
+import { teamMonthTotals, teamToday } from "@/server/dashboard";
+import { getOrganization } from "@/server/organization";
+import { TeamDashboard } from "./team-dashboard";
 
 export const metadata: Metadata = { title: "Início" };
 
@@ -19,8 +27,16 @@ export default async function HomePage() {
   const showsUsers = can(user.role, "users:manage");
   const showsDepartments = can(user.role, "departments:manage");
   const punches = can(user.role, "punch:own");
-  const [today, activeUsers, departments, departmentsWithoutManager] = await Promise.all([
+  const showsDashboard = can(user.role, "dashboard:view");
+  const reviews = can(user.role, "adjustment:review:manager") || can(user.role, "adjustment:review:hr");
+  const [today, myMonth, myBank, organization, pendingApprovals, team, teamTotals, activeUsers, departments, departmentsWithoutManager] = await Promise.all([
     punches ? entriesOfDay(user.id) : [],
+    punches ? monthFor(user.id, monthKey(new Date())) : null,
+    punches ? hourBankFor(user.id) : null,
+    getOrganization(),
+    reviews ? pendingCountForReviewer(user) : 0,
+    showsDashboard ? teamToday(user) : [],
+    showsDashboard ? teamMonthTotals(user) : null,
     showsUsers ? db.user.count({ where: { active: true } }) : 0,
     showsDepartments ? db.department.count() : 0,
     showsDepartments ? db.department.count({ where: { managerId: null } }) : 0,
@@ -52,6 +68,56 @@ export default async function HomePage() {
                   <span className="text-sm text-muted-foreground">Nenhuma marcação hoje</span>
                 )}
               </CardContent>
+            </Card>
+          </Link>
+        ) : null}
+
+        {myMonth ? (
+          <Link href="/ponto/historico">
+            <Card className="h-full transition-colors hover:bg-muted/50">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <TrendingUpIcon className="size-4" /> Meu mês
+                </CardTitle>
+                <CardDescription>Saldo até agora (prévia)</CardDescription>
+              </CardHeader>
+              <CardContent
+                className={cn(
+                  "text-3xl font-semibold tabular-nums",
+                  myMonth.summary.balanceMinutes > 0 && "text-emerald-700 dark:text-emerald-400",
+                  myMonth.summary.balanceMinutes < 0 && "text-destructive",
+                )}
+              >
+                {formatBalance(myMonth.summary.balanceMinutes)}
+              </CardContent>
+            </Card>
+          </Link>
+        ) : null}
+
+        {myBank && organization.overtimeMode === "BANK" ? (
+          <Link href="/ponto/historico">
+            <Card className="h-full transition-colors hover:bg-muted/50">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <PiggyBankIcon className="size-4" /> Banco de horas
+                </CardTitle>
+                <CardDescription>Saldo dos meses fechados</CardDescription>
+              </CardHeader>
+              <CardContent className="text-3xl font-semibold tabular-nums">{formatBalance(myBank.balanceMinutes)}</CardContent>
+            </Card>
+          </Link>
+        ) : null}
+
+        {reviews ? (
+          <Link href="/aprovacoes">
+            <Card className="h-full transition-colors hover:bg-muted/50">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <ClipboardCheckIcon className="size-4" /> Aprovações
+                </CardTitle>
+                <CardDescription>Ajustes aguardando sua decisão</CardDescription>
+              </CardHeader>
+              <CardContent className="text-3xl font-semibold tabular-nums">{pendingApprovals}</CardContent>
             </Card>
           </Link>
         ) : null}
@@ -88,6 +154,10 @@ export default async function HomePage() {
           </Link>
         ) : null}
       </div>
+
+      {showsDashboard ? (
+        <TeamDashboard members={team} totals={teamTotals} canClose={can(user.role, "period:close")} />
+      ) : null}
     </>
   );
 }

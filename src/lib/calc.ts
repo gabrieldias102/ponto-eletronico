@@ -29,6 +29,13 @@ export type DayInput = {
 
 export type Warning = "ODD_PUNCHES" | "SHORT_BREAK" | "SHORT_REST" | "UNEXCUSED_ABSENCE";
 
+export const WARNING_LABELS: Record<Warning, string> = {
+  ODD_PUNCHES: "Marcação ímpar",
+  SHORT_BREAK: "Intervalo curto",
+  SHORT_REST: "Descanso < 11h",
+  UNEXCUSED_ABSENCE: "Falta",
+};
+
 export type DayResult = {
   date: string;
   holiday: boolean;

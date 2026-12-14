@@ -1,16 +1,9 @@
 import { LockIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { formatBalance, formatDuration, type DayResult, type MonthSummary, type Warning } from "@/lib/calc";
+import { formatBalance, formatDuration, WARNING_LABELS, type DayResult, type MonthSummary } from "@/lib/calc";
 import { formatDateTime, formatDay, formatShortTime, parseDayKey } from "@/lib/time";
 import { cn } from "@/lib/utils";
-
-export const WARNING_LABELS: Record<Warning, string> = {
-  ODD_PUNCHES: "Marcação ímpar",
-  SHORT_BREAK: "Intervalo curto",
-  SHORT_REST: "Descanso < 11h",
-  UNEXCUSED_ABSENCE: "Falta",
-};
 
 type Bank = { balanceMinutes: number; expiredMinutes: number; credits: { remainingMinutes: number; expiresOn: string }[] };
 
